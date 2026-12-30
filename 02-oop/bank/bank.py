@@ -1,0 +1,43 @@
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self._balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("The amount must be more than 0")
+        self._balance += amount
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("The amount must be more than 0")
+
+        if self._balance < amount:
+            raise ValueError("There is no money to withdraw")
+        self._balance -= amount
+
+    @property
+    def balance(self):
+        return self._balance
+
+
+class SavingsAccount(BankAccount):
+    def __init__(self, owner, rate, balance=0):
+        super().__init__(owner, balance)
+        self.rate = rate
+
+    def add_interest(self):
+        balance = self.balance * self.rate / 100
+        self.deposit(balance)
+
+
+if __name__ == "__main__":
+    acc = BankAccount("Ali")
+    acc.deposit(1000)
+    acc.withdraw(300)
+    print(acc.balance)  # 700
+
+    savings = SavingsAccount("Ali", 10)
+    savings.deposit(1000)
+    savings.add_interest()
+    print(savings.balance)  # 1100.0
