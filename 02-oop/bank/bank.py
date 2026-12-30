@@ -27,8 +27,10 @@ class SavingsAccount(BankAccount):
         self.rate = rate
 
     def add_interest(self):
-        balance = self.balance * self.rate / 100
-        self.deposit(balance)
+        if self.balance == 0:
+            return
+        interest = self.balance * self.rate / 100
+        self.deposit(interest)
 
 
 if __name__ == "__main__":
@@ -41,3 +43,7 @@ if __name__ == "__main__":
     savings.deposit(1000)
     savings.add_interest()
     print(savings.balance)  # 1100.0
+
+    new_account = SavingsAccount("Sara", 10)
+    new_account.add_interest()
+    print(new_account.balance)  # 0
