@@ -4,14 +4,33 @@ My daily practice on: Python, OOP, SOLID, databases, then Django.
 
 ## Structure
 
+### 01 - Python basics
+
 | Folder | Content |
 |---|---|
-| `01-python-basics` | Lists, strings, sorting, functions, JSON files |
-| `02-oop/01-encapsulation-and-inheritance` | Encapsulation and inheritance |
-| `02-oop/02-polymorphism-and-abstraction` | Polymorphism and abstraction |
-| `02-oop/03-composition` | Products and orders |
-| `03-solid` | SOLID, one folder for each principle |
-| `problems` | Interview-style problems |
+| `01-lists` | Loops, sets, list comprehensions |
+| `02-strings` | Split and join |
+| `03-sorting` | `sorted`, `key` and `lambda` |
+| `04-functions` | `*args`, default values, error handling |
+| `05-files-and-json` | Read and write JSON files |
+
+### 02 - OOP
+
+| Folder | Content |
+|---|---|
+| `01-encapsulation-and-inheritance` | Bank account and savings account |
+| `02-polymorphism-and-abstraction` | Payment methods with different fees |
+| `03-composition` | Store with products, orders and receipts |
+
+### 03 - SOLID
+
+| Folder | Content |
+|---|---|
+| `01-single-responsibility` | Invoice split into calculate, print and save |
+
+### Problems
+
+Interview-style problems, one file for each.
 
 ## Run a file
 
