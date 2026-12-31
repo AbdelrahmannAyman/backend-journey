@@ -21,6 +21,16 @@ class Product:
             raise ValueError("quantity must be more than 0")
         self._stock += quantity
 
+    @property
+    def price(self):
+        return self._price
+
+    @price.setter
+    def price(self, value):
+        if not self.is_valid_price(value):
+            raise ValueError("it must be more than 0")
+        self._price = value
+
     @classmethod
     def from_dict(cls, data):
         return cls(data['name'], int(data['price']), int(data['stock']))
