@@ -1,3 +1,6 @@
+class InsufficientFundsError(Exception): pass
+
+
 class BankAccount:
     def __init__(self, owner, balance=0):
         self.owner = owner
@@ -13,8 +16,9 @@ class BankAccount:
             raise ValueError("The amount must be more than 0")
 
         if self._balance < amount:
-            raise ValueError("There is no money to withdraw")
+            raise InsufficientFundsError("You don't have enough money")
         self._balance -= amount
+        return "Done"
 
     @property
     def balance(self):
@@ -33,6 +37,15 @@ class SavingsAccount(BankAccount):
         self.deposit(interest)
 
 
+def try_withdraw(account, amount):
+    try:
+        return account.withdraw(amount)
+    except InsufficientFundsError as m:
+        return m
+    except ValueError as m:
+        return m
+
+
 if __name__ == "__main__":
     acc = BankAccount("Ali")
     acc.deposit(1000)
@@ -47,3 +60,11 @@ if __name__ == "__main__":
     new_account = SavingsAccount("Sara", 10)
     new_account.add_interest()
     print(new_account.balance)  # 0
+
+    acc = BankAccount("Ali")
+    acc.deposit(100)
+
+    print(try_withdraw(acc, 30))
+    print(try_withdraw(acc, 500))
+    print(try_withdraw(acc, -5))
+    print(acc.balance)
