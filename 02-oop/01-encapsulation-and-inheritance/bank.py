@@ -18,7 +18,6 @@ class BankAccount:
         if self._balance < amount:
             raise InsufficientFundsError("You don't have enough money")
         self._balance -= amount
-        return "Done"
 
     @property
     def balance(self):
@@ -39,11 +38,12 @@ class SavingsAccount(BankAccount):
 
 def try_withdraw(account, amount):
     try:
-        return account.withdraw(amount)
+        account.withdraw(amount)
+        return "Done"
     except InsufficientFundsError as m:
-        return m
+        return str(m)
     except ValueError as m:
-        return m
+        return str(m)
 
 
 if __name__ == "__main__":
