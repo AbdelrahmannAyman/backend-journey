@@ -28,3 +28,14 @@ class Product:
     @staticmethod
     def is_valid_price(price):
         return price > 0
+
+    def __str__(self) -> str:
+        return f"{self.name} - {self.price} EGP"
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}('{self.name}', {self.price}, {self.stock})"
+
+    def __eq__(self, other: object):
+        if not isinstance(other, Product):
+            return NotImplemented
+        return self.name == other.name and self.price == other.price
