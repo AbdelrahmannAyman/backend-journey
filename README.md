@@ -27,6 +27,10 @@ My daily practice on: Python, OOP, SOLID, databases, then Django.
 | Folder | Content |
 |---|---|
 | `01-single-responsibility` | Invoice split into calculate, print and save |
+| `02-open-closed` | Discounts, where each new one is a new class |
+| `03-liskov-substitution` | Bank accounts that can and can't withdraw |
+| `04-interface-segregation` | Store staff with small interfaces |
+| `05-dependency-inversion` | Student service that works with any storage |
 
 ### Problems
 
