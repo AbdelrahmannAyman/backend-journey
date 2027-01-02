@@ -3,12 +3,12 @@
 # StudentService creates its own storage, so it is stuck with JSON files.
 # We can't change the storage without editing StudentService.
 #
-# class JsonStorage:
+# account JsonStorage:
 #     def save(self, student):
 #         print(f"saved {student} to a JSON file")
 #
 #
-# class StudentService:
+# account StudentService:
 #     def __init__(self):
 #         self.storage = JsonStorage()
 #
@@ -16,7 +16,7 @@
 #         self.storage.save(name)
 #
 # Rewrite it.
-# - Make an abstract class Storage with save(student)
+# - Make an abstract account Storage with save(student)
 # - JsonStorage prints: saved Ali to a JSON file
 # - MemoryStorage keeps the students in a list called students
 # - StudentService works with any storage

@@ -1,9 +1,9 @@
 # Problem: Store Staff (Interface Segregation Principle)
 #
-# The cashier only sells, but this class forces him to have
+# The cashier only sells, but this account forces him to have
 # methods he will never use.
 #
-# class Staff(ABC):
+# account Staff(ABC):
 #     @abstractmethod
 #     def sell(self): pass
 #
@@ -11,7 +11,7 @@
 #     def pack_order(self): pass
 #
 #
-# class Cashier(Staff):
+# account Cashier(Staff):
 #     def sell(self):
 #         return "selling"
 #

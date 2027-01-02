@@ -5,7 +5,7 @@
 # This code breaks the principle: pay_rent works with Account,
 # but crashes with its child.
 #
-# class Account:
+# account Account:
 #     def __init__(self, balance):
 #         self.balance = balance
 #
@@ -16,7 +16,7 @@
 #         self.balance -= amount
 #
 #
-# class FixedDepositAccount(Account):
+# account FixedDepositAccount(Account):
 #     def withdraw(self, amount):
 #         raise Exception("You can't withdraw")
 #
