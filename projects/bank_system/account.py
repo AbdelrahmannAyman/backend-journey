@@ -15,16 +15,16 @@ class Account(ABC):
     def balance(self):
         return self._balance
 
-    def deposit(self, amount):
+    def deposit(self, amount, kind="Deposit"):
         if amount <= 0:
             raise ValueError("your amount must be more than 0")
         self._balance += amount
-        self.history.append(Transaction("Deposit", amount))
+        self.history.append(Transaction(kind, amount))
 
-    def withdraw(self, amount):
+    def withdraw(self, amount, kind="Withdraw"):
         if amount <= 0:
             raise ValueError("your amount must be more than 0")
         elif amount > self.balance:
             raise InsufficientFundsError("You can't withdraw more than your balance")
         self._balance -= amount
-        self.history.append(Transaction("Withdraw", amount))
+        self.history.append(Transaction(kind, amount))
