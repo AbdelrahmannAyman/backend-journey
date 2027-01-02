@@ -1,8 +1,10 @@
+from abc import ABC
+
 from projects.bank_system.exception import InsufficientFundsError
 from projects.bank_system.transaction import Transaction
 
 
-class Account:
+class Account(ABC):
     def __init__(self, number, name, balance=0):
         self.number = number
         self.name = name
